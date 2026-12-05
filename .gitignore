@@ -1,0 +1,30 @@
+# Claude Code local settings
+.claude/settings.local.json
+
+# C++ build output
+build/
+*.o
+*.obj
+*.exe
+*.out
+*.dll
+*.so
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Model weights and training runs
+*.pt
+*.onnx
+runs/
+
+# Secrets
+.env
+
+# Editor and OS files
+.vscode/
+.DS_Store
+Thumbs.db
