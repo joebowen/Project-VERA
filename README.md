@@ -13,7 +13,7 @@ Project VERA enables a Yahboom robotic arm to play checkers against a human oppo
 
 - **Game AI:** Minimax with alpha-beta pruning
 - **Computer vision:** YOLO26n-seg, developed on Roboflow
-- **Languages:** C++ and Python
+- **Language:** Python
 - **Hardware:** Yahboom robotic arm and a camera
 
 ## Recreate
@@ -25,11 +25,10 @@ cd Project-VERA
 
 ### Play the AI virtually
 
-No arm needed, just a C++ compiler such as `g++`.
+No arm needed, just Python.
 
 ```bash
-g++ play.cpp board/board.cpp logic/logic.cpp -o checkers
-./checkers
+python play.py
 ```
 
 ### Hook up the arm
@@ -41,10 +40,23 @@ g++ play.cpp board/board.cpp logic/logic.cpp -o checkers
    pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
    pip install ultralytics pyserial opencv-python numpy
    ```
-2. Plug the arm in over USB and power it on.
-3. Find its port:
+2. Plug the arm in over USB (micro USB on the expansion board) **and** connect its 12V supply and switch it on. USB alone won't power the servos.
+3. Find its port (a CH340 USB-SERIAL device, `COM4` on the dev machine):
    ```bash
    python -m serial.tools.list_ports -v
    ```
-4. Get Yahboom's `Arm_Lib` driver from their [download center](https://www.yahboom.net/download). It isn't included in this repo.
+4. Install Yahboom's serial `Arm_Lib` driver. It isn't on pip or in this repo. From the **Communication Protocol-Python Library** folder linked on [yahboom.net/study/DOFBOT_SE](https://www.yahboom.net/study/DOFBOT_SE), download `1.Install Python module/0.py_install.zip`, unzip it, then:
+   ```bash
+   cd 0.py_install
+   pip install .
+   ```
+5. Move a servo to check it works (angles 0-180, servo 5 is 0-270):
+   ```python
+   from Arm_Lib import Arm_Device
+
+   arm = Arm_Device(com="COM4")                # use your port from step 3
+   arm.Arm_serial_servo_write(1, 90, 1000)     # servo id 1-6, angle, time in ms
+   ```
+
+> **Note:** `Arm_serial_servo_read` is unreliable on Windows (it returns wrong or `None` values), so track the angles you command in code rather than reading them back.
 
