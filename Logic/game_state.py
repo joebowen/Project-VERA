@@ -1,6 +1,6 @@
 from board.board import new_board
 
-VALUES = {"r": 100, "R": 160, "b": -100, "B": -160, ".": 0}  # capitals are kings
+VALUES = {"r": 100, "R": 150, "b": -100, "B": -150, ".": 0}  # capitals are kings, 3:2 ratio from Samuel (1959)
 WIN = 100_000
 DRAW_PLIES = 80  # 40 moves each with no capture or man move
 
