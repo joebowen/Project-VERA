@@ -1,0 +1,10 @@
+{
+  "_note": "Servo angles read back from the arm after moving it by hand to the square with the gripper closed on the piece. Servos 1-6 = base, shoulder, elbow, wrist pitch, wrist rotate, gripper. Square names are from the camera-facing side of the board. 'pixel' is still unset.",
+  "points": [
+    {
+      "square": "f6",
+      "servos": [74, 52, 19, 63, 90, 134],
+      "pixel": null
+    }
+  ]
+}

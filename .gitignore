@@ -18,6 +18,7 @@ venv/
 
 # Model weights and training runs
 *.pt
+!Vision/VERA_Piece_Detect.pt
 *.onnx
 runs/
 
@@ -29,4 +30,6 @@ runs/
 .DS_Store
 Thumbs.db
 
-test/
+# Camera photos
+Vision/scan/
+Vision/train_data/
